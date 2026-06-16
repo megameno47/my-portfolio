@@ -1,6 +1,7 @@
 
 import flet as ft
 import os
+import flet_video as ftv
 
 PRIMARY = "#FBBF24"
 BG = "#111827"
@@ -61,7 +62,7 @@ def home():
 
             # Name
             ft.Text(
-                "👋 Ndiili Megameno",
+                "👋 Ndiili Megameno Ndilimeke",
                 size=40,
                 weight=ft.FontWeight.BOLD,
                 color="white",
@@ -435,6 +436,10 @@ def matlab():
     )
 def blog():
 
+    video_path = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "assets", "blog", "video.mp4")
+    )
+
     return section(
         "📝 Confidence in Concepts",
 
@@ -447,6 +452,46 @@ def blog():
                 ),
 
                 ft.Divider(),
+
+                # PROJECT DEMO VIDEO
+
+                ft.Container(
+                    bgcolor=CARD,
+                    border_radius=15,
+                    padding=20,
+
+                    content=ft.Column(
+                        [
+
+                            ft.Text(
+                                "🎥 Project Demonstration Video",
+                                size=24,
+                                weight=ft.FontWeight.BOLD,
+                                color=PRIMARY,
+                            ),
+
+                            ft.Text(
+                                "A short walkthrough of the Pavement Watch application and my contributions to the project."
+                            ),
+
+                            ft.Container(
+                                border_radius=12,
+                                clip_behavior=ft.ClipBehavior.HARD_EDGE,
+                                content=ftv.Video(
+                                    playlist=[
+                                        ftv.VideoMedia(video_path),
+                                    ],
+                                    aspect_ratio=16 / 9,
+                                    fill_color=ft.Colors.BLACK,
+                                    autoplay=False,
+                                    show_controls=True,
+                                    on_error=lambda e: print("Video error:", e.data),
+                                ),
+                            ),
+
+                        ]
+                    ),
+                ),
 
                 # BLOG 1
 
@@ -635,7 +680,6 @@ def blog():
             spacing=20,
         ),
     )
-
 def github():
 
     return section(
